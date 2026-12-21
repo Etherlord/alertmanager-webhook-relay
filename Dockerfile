@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # --- Base stage: download dependencies ---
-FROM golang:1.27.4 AS base
+FROM golang:1.27.5 AS base
 WORKDIR /app
 COPY go.mod go.sum ./
 RUN go mod download
@@ -9,7 +9,7 @@ COPY . .
 
 # --- Dev stage: linting and testing tools ---
 FROM base AS dev
-RUN go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0
+RUN go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0
 
 # --- Builder stage: compile binary ---
 FROM base AS builder
